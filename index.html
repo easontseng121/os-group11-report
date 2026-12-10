@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OS Final Project | 報告標題</title>
-  <!-- 引入與截圖相同風格的 Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>OS Final Project | 從系統日誌解碼作業系統異常</title>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap)" rel="stylesheet">
   <style>
     :root {
       --sidebar-bg: #0c2224;
@@ -16,6 +15,8 @@
       --accent-soft: #eaf3ef;
       --text-main: #132527;
       --text-muted: #526365;
+      --border-light: #e3e9e8;
+      --card-bg: #ffffff;
       --sidebar-width: 260px;
     }
 
@@ -25,10 +26,9 @@
       font-family: 'Inter', 'Noto Sans TC', sans-serif;
       background-color: var(--page-bg);
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
-    /* 左側固定導覽列 */
     .sidebar {
       position: fixed;
       top: 0; left: 0;
@@ -40,6 +40,7 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
+      z-index: 100;
     }
     .brand {
       display: flex;
@@ -56,175 +57,7 @@
       color: var(--sidebar-bg);
       display: grid; place-items: center;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .brand-title { font-weight: 700; font-size: 15px; color: #fff; }
-    .brand-sub { font-size: 12px; color: #8fa6a8; }
-
-    .nav-label {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: #6e8789;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .nav-list a {
-      display: block;
-      text-decoration: none;
-      color: #b7c9ca;
-      font-size: 13.5px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      transition: 0.2s;
-    }
-    .nav-list a:hover, .nav-list a.active {
-      color: #ffffff;
-      background: rgba(255,255,255,0.08);
-    }
-
-    /* 右側主內容區 */
-    .main {
-      margin-left: var(--sidebar-width);
-      padding: 64px 56px 120px;
-    }
-    .container { max-width: 820px; margin: 0 auto; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-family: 'Newsreader', 'Noto Sans TC', serif;
-      font-size: clamp(36px, 5vw, 56px);
-      font-weight: 500;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 24px;
-    }
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .lead {
-      font-size: 18px;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      max-width: 720px;
-    }
-
-    /* Metadata 橫列 */
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px 36px;
-      font-size: 13.5px;
-      margin-bottom: 32px;
-    }
-    .meta-item strong { color: var(--text-main); margin-right: 6px; }
-    .meta-item span { color: var(--text-muted); }
-
-    /* Key finding 摘要框 */
-    .callout {
-      background-color: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      padding: 20px 24px;
-      margin-bottom: 64px;
-    }
-    .callout-title {
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-    .callout p { font-size: 14.5px; color: #2b4244; }
-
-    /* 內文章節樣式 */
-    section { padding-top: 48px; border-top: 1px solid #e3e9e8; margin-bottom: 56px; }
-    .sec-num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
-    h2 { font-size: 26px; margin: 4px 0 16px; }
-
-    @media (max-width: 860px) {
-      .sidebar { position: static; width: 100%; height: auto; }
-      .main { margin-left: 0; padding: 36px 24px; }
-    }
-  </style>
-</head>
-<body>
-
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">OS</div>
-      <div>
-        <div class="brand-title">OS Final Project</div>
-        <div class="brand-sub">Group X · 專案副標</div>
-      </div>
-    </div>
-    <div class="nav-label">PROJECT REPORT</div>
-    <ul class="nav-list">
-      <li><a href="#overview" class="active">01 &nbsp; Overview</a></li>
-      <li><a href="#rq">02 &nbsp; Research questions</a></li>
-      <li><a href="#dataset">03 &nbsp; Dataset</a></li>
-      <li><a href="#methodology">04 &nbsp; Methodology</a></li>
-      <li><a href="#results">05 &nbsp; Results &amp; figures</a></li>
-      <li><a href="#discussion">06 &nbsp; Discussion</a></li>
-      <li><a href="#lessons">07 &nbsp; What we learned</a></li>
-      <li><a href="#conclusion">08 &nbsp; Conclusion</a></li>
-      <li><a href="#reproduce">09 &nbsp; Reproduce</a></li>
-      <li><a href="#references">10 &nbsp; References</a></li>
-    </ul>
-  </aside>
-
-  <main class="main">
-    <div class="container">
-      <!-- 01 Overview -->
-      <div id="overview">
-        <div class="eyebrow">OPERATING SYSTEMS / FINAL PROJECT / TOPIC X</div>
-        <h1>在這裡寫你們的破題主標題 <em>重點關鍵字斜體變色</em></h1>
-        <p class="lead">
-          用兩到三句話概述你們分析了多少筆資料、研究了什麼問題，以及最核心的發現是什麼。
-        </p>
-
-        <div class="meta-row">
-          <div class="meta-item"><strong>Topic</strong><span>你們的主題名稱</span></div>
-          <div class="meta-item"><strong>Dataset</strong><span>資料集名稱</span></div>
-          <div class="meta-item"><strong>Tools</strong><span>Python · Pandas · Matplotlib</span></div>
-          <div class="meta-item"><strong>Format</strong><span>Technical report + code</span></div>
-        </div>
-
-        <div class="callout">
-          <div class="callout-title">Key finding</div>
-          <p>
-            把最精華的量化數據結論寫在這裡：例如傳統方法抓出 0 筆異常，而我們提出的指標在正常基準門檻下達到了多少 Precision 與 Recall。
-          </p>
-        </div>
-      </div>
-
-      <!-- 02 Research questions -->
-      <section id="rq">
-        <div class="sec-num">02 / BACKGROUND</div>
-        <h2>Introduction and research questions</h2>
-        <p>在這裡寫背景介紹與 RQ 01、RQ 02、RQ 03 的問題定義...</p>
-      </section>
-
-      <!-- 後續章節依此類推複製 section 區塊即可 -->
-    </div>
-  </main>
-
-</body>
-</html>
+    .brand-sub { font-size: 12px; color: #8fa6a8
